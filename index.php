@@ -1,15 +1,14 @@
 <?php
 
-
 require_once 'utils/utils.php';
-require_once 'model/course.model.php';         
+require_once 'model/course.model.php';
 require_once 'model/passager.model.php';
 require_once 'model/chauffeur.model.php';
 require_once 'validator/course.validator.php';
-require_once 'service/course.service.php';     
+require_once 'service/paiement.service.php';    
+require_once 'service/course.service.php';
 require_once 'view/view.course.php';
-require_once 'controller/course.controller.php';   
-
+require_once 'controller/course.controller.php';
 function afficherMenuPrincipal() {
     echo "\n===== VTC =====\n";
     echo "1. Espace Passager\n";
@@ -38,13 +37,13 @@ function menuChauffeur() {
         echo "\n----- ESPACE CHAUFFEUR -----\n";
         echo "1. Accepter une course\n";
         echo "2. Demarrer la course\n";
-        echo "3. Terminer la course\n";               // ajout
+        echo "3. Terminer la course\n";               
         echo "0. Retour\n";
         $choix = lireEntree("Votre choix : ");
         match ($choix) {
             '1' => traiterAccepterCourse(),
             '2' => traiterDemarrerCourse(),
-            '3' => traiterTerminerCourse(),              // ajout
+            '3' => traiterTerminerCourse(),              
             '0' => $retour = true,
             default => print("[ERREUR] Choix invalide\n"),
         };

@@ -44,8 +44,9 @@ function demarrerCourseService($idCourse) {
 }
 function terminerCourseService($idCourse) {
     $montantDefinitif = calculerMontantDefinitif($idCourse);
-
     modifierEtat($idCourse, STATUT_TERMINEE);
+
+    declencherFacturation($idCourse);
 
     return $montantDefinitif;
 }
