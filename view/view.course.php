@@ -11,3 +11,10 @@ function afficherEstimation($distance, $prixEstime) {
     echo "\nDistance estimee : " . $distance . " km\n";
     echo "Prix estime : " . number_format($prixEstime, 0, ',', ' ') . " FCFA\n";
 }
+function afficherErreurs($errors) {
+    echo "\n[ERREUR] " . implode(" - ", (array) $errors) . "\n";
+}
+
+function validerCommandePassager() {
+    return strtoupper(lireEntree("Valider la commande ? (O/N) : ")) === 'O';
+}

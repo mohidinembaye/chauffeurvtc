@@ -7,6 +7,17 @@ function traiterEstimerCourse() {
     $estimation = estimerPrix($saisie['depart'], $saisie['arrivee']);
     afficherEstimation($estimation['distance'], $estimation['prixEstime']);
 
-   
-    return array_merge($saisie, $estimation);
+    if (!validerCommandePassager()) {
+        echo "[OK] Commande annulee\n";
+        return;
+    }
+
+    $donnees = array_merge($saisie, $estimation);
+
+    $resultat = validateCommande($donnees);
+    if ($resultat !== "ok") {
+        afficherErreurs($resultat);
+        return;
+    }
+
 }
