@@ -7,3 +7,7 @@ function saisirAdresses() {
 
     return ['idPassager' => $idPassager, 'depart' => $depart, 'arrivee' => $arrivee];
 }
+function afficherEstimation($distance, $prixEstime) {
+    echo "\nDistance estimee : " . $distance . " km\n";
+    echo "Prix estime : " . number_format($prixEstime, 0, ',', ' ') . " FCFA\n";
+}
