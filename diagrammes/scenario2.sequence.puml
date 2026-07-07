@@ -1,0 +1,106 @@
+@startuml
+title Scénario 2 : Accepter une Course
+
+autonumber
+
+actor Chauffeur
+
+boundary "CourseView" as View
+control "CourseController" as Controller
+control "CourseValidator" as Validator
+control "CourseService" as Service
+entity "CourseModel" as CourseModel
+entity "ChauffeurModel" as ChauffeurModel
+entity "PassagerModel" as PassagerModel
+entity "NotificationModel" as NotificationModel
+
+Chauffeur -> View : Accepter la proposition\n(idCourse,idChauffeur)
+
+View -> Controller : accepterCourse(idCourse,idChauffeur)
+
+Controller -> Validator : validateAcceptation(idCourse,idChauffeur)
+activate Validator
+
+Validator -> Validator : required(idCourse)
+Validator -> Validator : required(idChauffeur)
+
+alt Champs obligatoires manquants
+
+Validator --> Controller : errors[]
+deactivate Validator
+
+Controller -> View : afficherErreurs(errors)
+
+else Champs valides
+
+Validator -> CourseModel : existsCourse(idCourse)
+
+alt Course inexistante
+
+CourseModel --> Validator : false
+Validator --> Controller : errors["course"]
+Controller -> View : afficherErreurs(errors)
+
+else Course trouvée
+
+CourseModel --> Validator : Course
+
+Validator -> CourseModel : verifierEtat(idCourse)
+
+alt Etat différent de EN_RECHERCHE
+
+CourseModel --> Validator : Etat invalide
+Validator --> Controller : errors["etat"]
+Controller -> View : afficherErreurs(errors)
+
+else Etat = EN_RECHERCHE
+
+CourseModel --> Validator : OK
+
+Validator -> ChauffeurModel : existsChauffeur(idChauffeur)
+
+alt Chauffeur inexistant
+
+ChauffeurModel --> Validator : false
+Validator --> Controller : errors["chauffeur"]
+Controller -> View : afficherErreurs(errors)
+
+else Chauffeur trouvé
+
+ChauffeurModel --> Validator : Chauffeur
+Validator --> Controller : Validation OK
+deactivate Validator
+
+Controller -> Service : accepterCourse(idCourse,idChauffeur)
+activate Service
+
+Service -> CourseModel : affecterChauffeur(idCourse,idChauffeur)
+CourseModel --> Service : OK
+
+Service -> CourseModel : modifierEtat(CHAUFFEUR_EN_ROUTE)
+CourseModel --> Service : OK
+
+Service -> ChauffeurModel : getVehiculeChauffeur(idChauffeur)
+ChauffeurModel --> Service : Vehicule
+
+Service -> PassagerModel : getPassagerCourse(idCourse)
+PassagerModel --> Service : Passager
+
+Service -> NotificationModel : notifierPassager()
+
+Service --> Controller : Assignation réussie
+deactivate Service
+
+Controller -> View : afficherConfirmation()
+
+View --> Chauffeur : Course acceptée
+
+end
+
+end
+
+end
+
+end
+
+@enduml
