@@ -23,7 +23,18 @@ function commanderCourseService($donnees) {
 }
 function accepterCourseService($idCourse, $idChauffeur) {
     affecterChauffeur($idCourse, $idChauffeur);
-
     modifierEtat($idCourse, STATUT_CHAUFFEUR_EN_ROUTE);
 
-}   
+    $vehicule = getVehiculeChauffeur($idChauffeur);
+    $chauffeur = obtenirChauffeurParId($idChauffeur);
+
+    $passager = getPassagerCourse($idCourse);
+
+    if ($passager !== null) {
+        $message = "Chauffeur " . $chauffeur['nom'] . " en route - Vehicule : "
+            . $vehicule['marque'] . " " . $vehicule['modele'] . " (" . $vehicule['immatriculation'] . ")";
+        notifierPassager($passager['id'], $message);
+    }
+
+    return ['chauffeur' => $chauffeur, 'vehicule' => $vehicule];
+}

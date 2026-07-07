@@ -73,3 +73,12 @@ function modifierEtat($idCourse, $nouvelEtat) {
     }
     return "Course introuvable";
 }
+function notifierPassager($idPassager, $message) {
+    global $notifications;
+    $notifications[] = [
+        'id' => genererId($notifications),
+        'destinataire' => $idPassager,
+        'message' => $message,
+        'type' => 'COURSE',
+    ];
+}

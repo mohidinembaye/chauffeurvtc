@@ -27,3 +27,9 @@ function saisirAcceptation() {
     $idChauffeur = (int) lireEntree("Votre identifiant chauffeur : ");
     return ['idCourse' => $idCourse, 'idChauffeur' => $idChauffeur];
 }
+function afficherConfirmationAcceptation($chauffeur, $vehicule) {
+    echo "\n[OK] Course acceptee - Statut : CHAUFFEUR_EN_ROUTE\n";
+    echo "Chauffeur : " . $chauffeur['nom'] . "\n";
+    echo "Vehicule : " . $vehicule['marque'] . " " . $vehicule['modele'] . " (" . $vehicule['immatriculation'] . ")\n";
+    echo "Le passager a ete notifie\n";
+}

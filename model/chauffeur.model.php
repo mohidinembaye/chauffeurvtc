@@ -25,3 +25,17 @@ function existsChauffeur($idChauffeur) {
     }
     return false;
 }
+function obtenirChauffeurParId($idChauffeur) {
+    global $chauffeurs;
+    foreach ($chauffeurs as $chauffeur) {
+        if ($chauffeur['id'] === $idChauffeur) {
+            return $chauffeur;
+        }
+    }
+    return null;
+}
+
+function getVehiculeChauffeur($idChauffeur) {
+    $chauffeur = obtenirChauffeurParId($idChauffeur);
+    return $chauffeur !== null ? $chauffeur['vehicule'] : null;
+}

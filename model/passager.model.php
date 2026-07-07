@@ -13,3 +13,16 @@ function existsPassager($idPassager) {
     }
     return false;
 }
+function getPassagerCourse($idCourse) {
+    global $passagers;
+    $course = obtenirCourseParId($idCourse);
+    if ($course === null) {
+        return null;
+    }
+    foreach ($passagers as $passager) {
+        if ($passager['id'] === $course['passagerId']) {
+            return $passager;
+        }
+    }
+    return null;
+}
