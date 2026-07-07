@@ -27,5 +27,10 @@ function traiterAccepterCourse() {
     echo "\n=== Accepter une course ===\n";
     $saisie = saisirAcceptation();
 
-    return $saisie;
+    $resultat = validateAcceptation($saisie['idCourse'], $saisie['idChauffeur']);
+    if ($resultat !== "ok") {
+        afficherErreurs($resultat);
+        return;
+    }
+
 }

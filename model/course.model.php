@@ -34,3 +34,21 @@ function notifierChauffeur($idChauffeur, $idCourse) {
         'type' => 'COURSE',
     ];
 }
+function obtenirCourseParId($idCourse) {
+    global $courses;
+    foreach ($courses as $course) {
+        if ($course['id'] === $idCourse) {
+            return $course;
+        }
+    }
+    return null;
+}
+
+function existsCourse($idCourse) {
+    return obtenirCourseParId($idCourse) !== null;
+}
+
+function verifierEtat($idCourse) {
+    $course = obtenirCourseParId($idCourse);
+    return $course !== null ? $course['statut'] : null;
+}

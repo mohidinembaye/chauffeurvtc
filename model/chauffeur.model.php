@@ -16,3 +16,12 @@ function findProchesDisponibles($depart) {
     }
     return $resultats;
 }
+function existsChauffeur($idChauffeur) {
+    global $chauffeurs;
+    foreach ($chauffeurs as $chauffeur) {
+        if ($chauffeur['id'] === $idChauffeur) {
+            return true;
+        }
+    }
+    return false;
+}

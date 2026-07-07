@@ -15,3 +15,23 @@ function validateCommande($donnees) {
 
     return "ok";
 }
+function validateAcceptation($idCourse, $idChauffeur) {
+    if (empty($idCourse) || empty($idChauffeur)) {
+        return ["L'identifiant de course et de chauffeur sont obligatoires"];
+    }
+
+    if (!existsCourse($idCourse)) {
+        return ["course" => "Cette course n'existe pas"];
+    }
+
+    $etat = verifierEtat($idCourse);
+    if ($etat !== STATUT_EN_RECHERCHE) {
+        return ["etat" => "Cette course n'est plus au statut EN_RECHERCHE (statut actuel : " . $etat . ")"];
+    }
+
+    if (!existsChauffeur($idChauffeur)) {
+        return ["chauffeur" => "Ce chauffeur n'existe pas"];
+    }
+
+    return "ok";
+}
