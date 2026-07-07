@@ -46,5 +46,19 @@ function validateDemarrage($idCourse) {
     if ($etat !== STATUT_CHAUFFEUR_EN_ROUTE) {
         return ["etat" => "La course n'est pas au statut CHAUFFEUR_EN_ROUTE (statut actuel : " . $etat . ")"];
     }
+    return
+     "ok";
+}
+function validateFinCourse($idCourse) {
+    if (empty($idCourse)) {
+        return ["L'identifiant de course est obligatoire"];
+    }
+    if (!existsCourse($idCourse)) {
+        return ["course" => "Cette course n'existe pas"];
+    }
+    $etat = verifierEtat($idCourse);
+    if ($etat !== STATUT_EN_COURS) {
+        return ["etat" => "La course n'est pas au statut EN_COURS (statut actuel : " . $etat . ")"];
+    }
     return "ok";
 }

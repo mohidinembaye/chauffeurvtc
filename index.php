@@ -37,12 +37,14 @@ function menuChauffeur() {
     while (!$retour) {
         echo "\n----- ESPACE CHAUFFEUR -----\n";
         echo "1. Accepter une course\n";
-        echo "2. Demarrer la course\n";              // ajout
+        echo "2. Demarrer la course\n";
+        echo "3. Terminer la course\n";               // ajout
         echo "0. Retour\n";
         $choix = lireEntree("Votre choix : ");
         match ($choix) {
             '1' => traiterAccepterCourse(),
-            '2' => traiterDemarrerCourse(),             // ajout
+            '2' => traiterDemarrerCourse(),
+            '3' => traiterTerminerCourse(),              // ajout
             '0' => $retour = true,
             default => print("[ERREUR] Choix invalide\n"),
         };

@@ -49,3 +49,14 @@ function traiterDemarrerCourse() {
     demarrerCourseService($idCourse);
     afficherConfirmationDemarrage();
 }
+function traiterTerminerCourse() {
+    echo "\n=== Terminer la course ===\n";
+    $idCourse = saisirFinCourse();
+
+    $resultat = validateFinCourse($idCourse);
+    if ($resultat !== "ok") {
+        afficherErreurs($resultat);
+        return;
+    }
+
+}

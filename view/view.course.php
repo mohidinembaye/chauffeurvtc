@@ -36,3 +36,6 @@ function afficherConfirmationAcceptation($chauffeur, $vehicule) {
 function afficherConfirmationDemarrage() {
     echo "\n[OK] Course EN_COURS\n";
 }
+function saisirFinCourse() {
+    return (int) lireEntree("Identifiant de la course terminee : ");
+}
