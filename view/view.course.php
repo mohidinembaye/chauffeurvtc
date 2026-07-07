@@ -39,3 +39,7 @@ function afficherConfirmationDemarrage() {
 function saisirFinCourse() {
     return (int) lireEntree("Identifiant de la course terminee : ");
 }
+function afficherConfirmationFinCourse($montantDefinitif) {
+    echo "\n[OK] Course TERMINEE\n";
+    echo "Montant definitif : " . number_format($montantDefinitif, 0, ',', ' ') . " FCFA\n";
+}

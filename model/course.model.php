@@ -82,3 +82,13 @@ function notifierPassager($idPassager, $message) {
         'type' => 'COURSE',
     ];
 }
+function calculerMontantDefinitif($idCourse) {
+    global $courses;
+    foreach ($courses as &$course) {
+        if ($course['id'] === $idCourse) {
+            $course['montantDefinitif'] = $course['prixEstime'];
+            return $course['montantDefinitif'];
+        }
+    }
+    return 0;
+}

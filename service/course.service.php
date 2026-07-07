@@ -42,3 +42,10 @@ function demarrerCourseService($idCourse) {
     modifierEtat($idCourse, STATUT_EN_COURS);
     return "ok";
 }
+function terminerCourseService($idCourse) {
+    $montantDefinitif = calculerMontantDefinitif($idCourse);
+
+    modifierEtat($idCourse, STATUT_TERMINEE);
+
+    return $montantDefinitif;
+}

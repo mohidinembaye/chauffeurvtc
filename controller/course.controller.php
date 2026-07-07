@@ -59,4 +59,7 @@ function traiterTerminerCourse() {
         return;
     }
 
+    $montantDefinitif = terminerCourseService($idCourse);
+    afficherConfirmationFinCourse($montantDefinitif);
+
 }
