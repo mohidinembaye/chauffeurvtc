@@ -1,0 +1,97 @@
+@startuml
+title Scénario 1 : Commander une Course
+
+autonumber
+
+actor Passager
+
+boundary "CourseView" as View
+control "CourseController" as Controller
+control "CourseValidator" as Validator
+control "CourseService" as Service
+entity "PassagerModel" as PassagerModel
+entity "CourseModel" as CourseModel
+entity "ChauffeurModel" as ChauffeurModel
+entity "NotificationModel" as NotificationModel
+participant "Système GPS" as GPS
+
+Passager -> View : Saisir adresses\n(depart, arrivee)
+
+View -> Controller : estimerCourse(depart,arrivee)
+
+Controller -> Service : estimerPrix(depart,arrivee)
+activate Service
+
+Service -> GPS : calculerDistanceEtPrix(depart,arrivee)
+GPS --> Service : distance, prixEstime
+
+Service --> Controller : distance, prixEstime
+deactivate Service
+
+Controller -> View : afficherEstimation(distance,prixEstime)
+View --> Passager : Affiche estimation
+
+Passager -> View : Valider la commande
+
+View -> Controller : commanderCourse(idPassager,depart,arrivee,prixEstime)
+
+Controller -> Validator : validateCommande(données)
+activate Validator
+
+Validator -> Validator : required(idPassager)
+Validator -> Validator : required(depart)
+Validator -> Validator : required(arrivee)
+
+alt Champs obligatoires absents
+
+Validator --> Controller : errors[]
+deactivate Validator
+
+Controller -> View : afficherErreurs(errors)
+
+else Données valides
+
+Validator -> PassagerModel : existsPassager(idPassager)
+
+alt Passager inexistant
+
+PassagerModel --> Validator : false
+Validator --> Controller : errors["passager"]
+Controller -> View : afficherErreurs(errors)
+
+else Passager existant
+
+PassagerModel --> Validator : true
+Validator --> Controller : Validation OK
+deactivate Validator
+
+Controller -> Service : commanderCourse(données)
+activate Service
+
+Service -> CourseModel : insertCourse()\nStatut = EN_RECHERCHE
+
+CourseModel --> Service : référenceCourse
+
+Service -> ChauffeurModel : findProchesDisponibles(depart)
+
+ChauffeurModel --> Service : ListeChauffeurs
+
+loop Pour chaque chauffeur proche
+
+Service -> NotificationModel : notifierChauffeur()
+
+end
+
+Service --> Controller : Course enregistrée\nStatut = EN_RECHERCHE
+deactivate Service
+
+Controller -> View : afficherConfirmation(référence)
+
+View --> Passager : Course enregistrée
+
+end
+
+end
+
+@endumlgit add .
+git commit -m "feat: selectionner des plats et les ajouter au panier"

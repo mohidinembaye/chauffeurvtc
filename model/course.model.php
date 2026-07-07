@@ -1,0 +1,36 @@
+<?php
+
+$courses = [];
+
+const STATUT_EN_RECHERCHE = "EN_RECHERCHE";
+const STATUT_CHAUFFEUR_EN_ROUTE = "CHAUFFEUR_EN_ROUTE";
+const STATUT_EN_COURS = "EN_COURS";
+const STATUT_TERMINEE = "TERMINEE";
+const STATUT_PAYEE = "PAYEE";
+
+function insertCourse($donnees) {
+    global $courses;
+    $course = [
+        'id' => genererId($courses),
+        'passagerId' => $donnees['idPassager'],
+        'depart' => $donnees['depart'],
+        'arrivee' => $donnees['arrivee'],
+        'distance' => $donnees['distance'],
+        'prixEstime' => $donnees['prixEstime'],
+        'statut' => STATUT_EN_RECHERCHE,
+    ];
+    $courses[] = $course;
+    return $course['id'];
+}
+
+$notifications = [];
+
+function notifierChauffeur($idChauffeur, $idCourse) {
+    global $notifications;
+    $notifications[] = [
+        'id' => genererId($notifications),
+        'destinataire' => $idChauffeur,
+        'message' => "Nouvelle course #" . $idCourse . " disponible pres de vous",
+        'type' => 'COURSE',
+    ];
+}

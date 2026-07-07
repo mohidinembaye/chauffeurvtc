@@ -1,0 +1,62 @@
+@startuml class_diagram_analyse
+title Diagramme de classes d'analyse
+
+class Utilisateur {
+  id
+  nomPrenom
+  telephone
+}
+
+class Passager
+
+class Chauffeur {
+  noteMoyenne
+}
+
+class Vehicule {
+  immatriculation
+  marque
+  modele
+}
+
+class Course {
+  reference
+  adresseDepart
+  adresseArrivee
+  distance
+  prixEstime
+  montantDefinitif
+  statut
+}
+
+class Paiement {
+  reference
+  date
+  montant
+  statut
+}
+
+class Evaluation {
+  note
+  commentaire
+  date
+}
+
+class Notification {
+  id
+  message
+  type
+  date
+}
+
+Utilisateur <|-- Passager
+Utilisateur <|-- Chauffeur
+
+Chauffeur "1" -- "0..1" Vehicule : conduit >
+Passager "1" -- "0..*" Course : commande >
+Chauffeur "0..1" -- "0..*" Course : effectue >
+Course "1" -- "0..1" Paiement : genere >
+Course "1" -- "0..1" Evaluation : recoit >
+Course "1" -- "0..*" Notification : declenche >
+
+@enduml

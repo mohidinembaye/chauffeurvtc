@@ -1,0 +1,127 @@
+@startuml
+title Scénario 3 : Démarrer et Terminer une Course
+
+autonumber
+
+actor Chauffeur
+
+boundary "CourseView" as View
+control "CourseController" as Controller
+control "CourseValidator" as Validator
+control "CourseService" as Service
+control "PaiementService" as PaiementService
+entity "CourseModel" as CourseModel
+
+== Démarrage de la course ==
+
+Chauffeur -> View : Signaler le démarrage\n(idCourse)
+
+View -> Controller : demarrerCourse(idCourse)
+
+Controller -> Validator : validateDemarrage(idCourse)
+activate Validator
+
+Validator -> Validator : required(idCourse)
+
+alt Identifiant vide
+
+Validator --> Controller : errors[]
+deactivate Validator
+Controller -> View : afficherErreurs(errors)
+
+else Identifiant valide
+
+Validator -> CourseModel : existsCourse(idCourse)
+
+alt Course inexistante
+
+CourseModel --> Validator : false
+Validator --> Controller : errors["course"]
+Controller -> View : afficherErreurs(errors)
+
+else Course trouvée
+
+Validator -> CourseModel : verifierEtat(idCourse)
+
+alt Etat différent de CHAUFFEUR_EN_ROUTE
+
+CourseModel --> Validator : Etat invalide
+Validator --> Controller : errors["etat"]
+Controller -> View : afficherErreurs(errors)
+
+else Etat = CHAUFFEUR_EN_ROUTE
+
+CourseModel --> Validator : OK
+Validator --> Controller : Validation OK
+deactivate Validator
+
+Controller -> Service : demarrerCourse(idCourse)
+activate Service
+
+Service -> CourseModel : modifierEtat(EN_COURS)
+CourseModel --> Service : OK
+
+Service --> Controller : Course en cours
+deactivate Service
+
+Controller -> View : afficherConfirmation()
+
+View --> Chauffeur : Course EN_COURS
+
+== Fin de la course (plus tard) ==
+
+Chauffeur -> View : Signaler la fin de la course\n(idCourse)
+
+View -> Controller : terminerCourse(idCourse)
+
+Controller -> Validator : validateFinCourse(idCourse)
+activate Validator
+
+Validator -> Validator : required(idCourse)
+Validator -> CourseModel : existsCourse(idCourse)
+Validator -> CourseModel : verifierEtat(idCourse)
+
+alt Etat différent de EN_COURS
+
+CourseModel --> Validator : Etat invalide
+Validator --> Controller : errors["etat"]
+Controller -> View : afficherErreurs(errors)
+
+else Etat = EN_COURS
+
+CourseModel --> Validator : OK
+Validator --> Controller : Validation OK
+deactivate Validator
+
+Controller -> Service : terminerCourse(idCourse)
+activate Service
+
+Service -> CourseModel : calculerMontantDefinitif(idCourse)
+CourseModel --> Service : montantDefinitif
+
+Service -> CourseModel : modifierEtat(TERMINEE)
+CourseModel --> Service : OK
+
+Service --> Controller : Course terminée, montant définitif
+deactivate Service
+
+Controller -> View : afficherConfirmation(montantDefinitif)
+
+View --> Chauffeur : Course TERMINEE
+
+Service -> PaiementService : declencherFacturation(idCourse)
+
+note over PaiementService
+Suite au scénario 4 :
+payerCourse(idCourse)
+end note
+
+end
+
+end
+
+end
+
+end
+
+@enduml
