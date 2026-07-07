@@ -1,0 +1,56 @@
+@startuml
+title Scénario 4 : Payer une Course
+
+autonumber
+
+control "PaiementController" as Controller
+control "PaiementService" as Service
+entity "CourseModel" as CourseModel
+entity "PaiementModel" as PaiementModel
+entity "NotificationModel" as NotificationModel
+participant "Système Bancaire" as Banque
+actor Passager
+
+note over Controller
+Déclenché automatiquement
+à la fin du scénario 3
+end note
+
+Controller -> Service : payerCourse(idCourse)
+activate Service
+
+Service -> CourseModel : getMontant(idCourse)
+CourseModel --> Service : montant
+
+Service -> Banque : demanderPrelevement(infosCB,montant)
+
+alt Paiement refusé
+
+Banque --> Service : Transaction refusée
+Service --> Controller : paiement KO
+Controller -> Service : notifierEchecPaiement(idCourse)
+
+else Paiement accepté
+
+Banque --> Service : Transaction acceptée
+
+Service -> PaiementModel : enregistrerPaiement()
+PaiementModel --> Service : référencePaiement
+
+Service -> CourseModel : modifierEtat(PAYEE)
+CourseModel --> Service : OK
+
+Service -> NotificationModel : genererEtEnvoyerRecu(idCourse)
+NotificationModel --> Service : Reçu envoyé
+
+Service -> NotificationModel : inviterEvaluation(idCourse)
+NotificationModel --> Service : Invitation envoyée
+
+Service --> Controller : paiement OK
+deactivate Service
+
+Controller --> Passager : Reçu + invitation à évaluer
+
+end
+
+@enduml
