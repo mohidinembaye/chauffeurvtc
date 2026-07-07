@@ -1,0 +1,29 @@
+<?php
+
+function saisirAdresses() {
+    $idPassager = (int) lireEntree("Identifiant passager : ");
+    $depart = lireEntree("Adresse de depart : ");
+    $arrivee = lireEntree("Adresse de destination : ");
+
+    return ['idPassager' => $idPassager, 'depart' => $depart, 'arrivee' => $arrivee];
+}
+function afficherEstimation($distance, $prixEstime) {
+    echo "\nDistance estimee : " . $distance . " km\n";
+    echo "Prix estime : " . number_format($prixEstime, 0, ',', ' ') . " FCFA\n";
+}
+function afficherErreurs($errors) {
+    echo "\n[ERREUR] " . implode(" - ", (array) $errors) . "\n";
+}
+
+function validerCommandePassager() {
+    return strtoupper(lireEntree("Valider la commande ? (O/N) : ")) === 'O';
+}
+function afficherConfirmationCommande($reference) {
+    echo "\n[OK] Course #" . $reference . " enregistree - Statut : EN_RECHERCHE\n";
+    echo "Les chauffeurs a proximite ont ete notifies\n";
+}
+function saisirAcceptation() {
+    $idCourse = (int) lireEntree("Identifiant de la course proposee : ");
+    $idChauffeur = (int) lireEntree("Votre identifiant chauffeur : ");
+    return ['idCourse' => $idCourse, 'idChauffeur' => $idChauffeur];
+}
