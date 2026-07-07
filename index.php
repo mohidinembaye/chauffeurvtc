@@ -1,11 +1,14 @@
 <?php
 
+
 require_once 'utils/utils.php';
+require_once 'model/course.model.php';         
 require_once 'model/passager.model.php';
 require_once 'model/chauffeur.model.php';
+require_once 'validator/course.validator.php';
+require_once 'service/course.service.php';     
 require_once 'view/view.course.php';
-require_once 'controller/course.controller.php';
-require_once 'validator/course.validator.php';   
+require_once 'controller/course.controller.php';   
 
 function afficherMenuPrincipal() {
     echo "\n===== VTC =====\n";

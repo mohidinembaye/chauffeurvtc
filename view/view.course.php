@@ -18,3 +18,7 @@ function afficherErreurs($errors) {
 function validerCommandePassager() {
     return strtoupper(lireEntree("Valider la commande ? (O/N) : ")) === 'O';
 }
+function afficherConfirmationCommande($reference) {
+    echo "\n[OK] Course #" . $reference . " enregistree - Statut : EN_RECHERCHE\n";
+    echo "Les chauffeurs a proximite ont ete notifies\n";
+}

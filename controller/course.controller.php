@@ -20,4 +20,6 @@ function traiterEstimerCourse() {
         return;
     }
 
+    $reference = commanderCourseService($donnees);
+    afficherConfirmationCommande($reference);
 }

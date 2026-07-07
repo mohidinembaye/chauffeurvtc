@@ -6,3 +6,13 @@ $chauffeurs = [
     ['id' => 2, 'nom' => 'Gueye', 'statut' => 'DISPONIBLE', 'latitude' => 14.7100, 'longitude' => -17.4500,
      'vehicule' => ['immatriculation' => 'DK-5678-BB', 'marque' => 'Hyundai', 'modele' => 'Accent']],
 ];
+function findProchesDisponibles($depart) {
+    global $chauffeurs;
+    $resultats = [];
+    foreach ($chauffeurs as $chauffeur) {
+        if ($chauffeur['statut'] === 'DISPONIBLE') {
+            $resultats[] = $chauffeur;
+        }
+    }
+    return $resultats;
+}
