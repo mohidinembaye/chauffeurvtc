@@ -33,4 +33,6 @@ function traiterAccepterCourse() {
         return;
     }
 
+    accepterCourseService($saisie['idCourse'], $saisie['idChauffeur']);
+
 }

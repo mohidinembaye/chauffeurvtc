@@ -52,3 +52,24 @@ function verifierEtat($idCourse) {
     $course = obtenirCourseParId($idCourse);
     return $course !== null ? $course['statut'] : null;
 }
+function affecterChauffeur($idCourse, $idChauffeur) {
+    global $courses;
+    foreach ($courses as &$course) {
+        if ($course['id'] === $idCourse) {
+            $course['chauffeurId'] = $idChauffeur;
+            return "ok";
+        }
+    }
+    return "Course introuvable";
+}
+
+function modifierEtat($idCourse, $nouvelEtat) {
+    global $courses;
+    foreach ($courses as &$course) {
+        if ($course['id'] === $idCourse) {
+            $course['statut'] = $nouvelEtat;
+            return "ok";
+        }
+    }
+    return "Course introuvable";
+}

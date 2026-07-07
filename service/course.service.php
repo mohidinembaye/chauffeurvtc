@@ -21,3 +21,9 @@ function commanderCourseService($donnees) {
 
     return $referenceCourse;
 }
+function accepterCourseService($idCourse, $idChauffeur) {
+    affecterChauffeur($idCourse, $idChauffeur);
+
+    modifierEtat($idCourse, STATUT_CHAUFFEUR_EN_ROUTE);
+
+}   
