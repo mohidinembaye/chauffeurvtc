@@ -38,3 +38,7 @@ function accepterCourseService($idCourse, $idChauffeur) {
 
     return ['chauffeur' => $chauffeur, 'vehicule' => $vehicule];
 }
+function demarrerCourseService($idCourse) {
+    modifierEtat($idCourse, STATUT_EN_COURS);
+    return "ok";
+}

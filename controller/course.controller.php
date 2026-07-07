@@ -36,3 +36,16 @@ function traiterAccepterCourse() {
     $infos = accepterCourseService($saisie['idCourse'], $saisie['idChauffeur']);
     afficherConfirmationAcceptation($infos['chauffeur'], $infos['vehicule']);
 }
+function traiterDemarrerCourse() {
+    echo "\n=== Demarrer la course ===\n";
+    $idCourse = (int) lireEntree("Identifiant de la course : ");
+
+    $resultat = validateDemarrage($idCourse);
+    if ($resultat !== "ok") {
+        afficherErreurs($resultat);
+        return;
+    }
+
+    demarrerCourseService($idCourse);
+    afficherConfirmationDemarrage();
+}

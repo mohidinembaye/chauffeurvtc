@@ -35,3 +35,16 @@ function validateAcceptation($idCourse, $idChauffeur) {
 
     return "ok";
 }
+function validateDemarrage($idCourse) {
+    if (empty($idCourse)) {
+        return ["L'identifiant de course est obligatoire"];
+    }
+    if (!existsCourse($idCourse)) {
+        return ["course" => "Cette course n'existe pas"];
+    }
+    $etat = verifierEtat($idCourse);
+    if ($etat !== STATUT_CHAUFFEUR_EN_ROUTE) {
+        return ["etat" => "La course n'est pas au statut CHAUFFEUR_EN_ROUTE (statut actuel : " . $etat . ")"];
+    }
+    return "ok";
+}

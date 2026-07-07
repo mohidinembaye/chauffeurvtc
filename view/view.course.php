@@ -33,3 +33,6 @@ function afficherConfirmationAcceptation($chauffeur, $vehicule) {
     echo "Vehicule : " . $vehicule['marque'] . " " . $vehicule['modele'] . " (" . $vehicule['immatriculation'] . ")\n";
     echo "Le passager a ete notifie\n";
 }
+function afficherConfirmationDemarrage() {
+    echo "\n[OK] Course EN_COURS\n";
+}
